@@ -1,0 +1,99 @@
+<html>
+	<head>
+		<title>calculator</title>
+      <style>
+        #btn{
+          width:110px;
+          background-color:maroon;
+        }
+        #b{
+          background-color: maroon;
+          border-radius: 40px;
+          padding: 20px 20px;
+          background-color: black;
+          box-shadow: 5px 5px 5px grey;
+          color: white;
+          background-color:maroon;
+        }
+        .Pop{
+          border-radius:40px;
+          padding: 20px 20px;
+          background-color: black;
+          color: white;
+          box-shadow: 5px 5px 5px grey;
+          align-content:bottom;
+        }
+        input{
+          border-radius: 20px;
+          height:30px;
+          width: 200px;
+          font-size: 20px;
+          box-shadow: 5px 5px 5px grey;
+        }
+        #rect{
+          height: 330px;
+          width: 220px;
+          background-color: gray; 
+          border-radius: 20px;
+          box-shadow: 20px 20px 20px gray
+          scroll-position;
+          position:relative;
+          left:120px;
+          top:230px;
+          
+          
+        }
+      </style>
+	</head>
+	<body>
+      
+        <div id="rect" >
+		<input type="text" id="display"   readonly /><br>
+      
+        <button  id="b" onclick="Clearall()">A</button>
+        <button class="Pop" id="b" onclick="de()" >d</button>
+        <button class="Pop" id="b"onclick="addNumber('%')">%</button>
+    <button  class="Pop" id="b" onclick="addNumber('/')">/</button><br>
+    <!--  <button class="Pop" onclick="addNumber('(')">(</button>
+      <button class="Pop" onclick="addNumber(')')" >)</button>-->
+        <button class="Pop" onclick="addNumber('1')">1</button>
+        <button class="Pop" onclick="addNumber('2')">2</button>
+        <button class="Pop" onclick="addNumber('3')">3</button>
+      <button class="Pop" id="b"onclick="addNumber('+')">+</button><br>
+        <button class="Pop" onclick="addNumber('4')">4</button>
+        <button class="Pop" onclick="addNumber('5')">5</button>
+        <button class="Pop"onclick="addNumber('6')" >6</button>
+      <button class="Pop" id="b"onclick="addNumber('-')" >-</button><br>
+        <button class="Pop" onclick="addNumber('7')" >7</button>
+        <button class="Pop"onclick="addNumber('8')" >8</button>
+        <button class="Pop"onclick="addNumber('9')" >9</button>
+      <button class="Pop" id="b"onclick="addNumber('*')" >*</button><br>
+      <button class="Pop"onclick="addNumber('.')" >.</button>
+      <button class="Pop"onclick="addNumber('0')" >0</button>
+        
+      <button class="Pop" id="btn" onclick="result()">=</button>
+      
+      </div>
+    
+      <script>
+        function addNumber(num) {
+          document.getElementById("display").value +=num 
+        }
+        function result(){
+        let sol= document.getElementById("display").value
+          try {
+            document.getElementById("display").value=eval(sol)
+          } catch (error) {
+            document.getElementById("display").value="error"
+          }
+        }
+        function de(){
+          let present=document.getElementById("display").value
+            document.getElementById("display").value=present.slice(0,-1)
+        }
+        function Clearall(){
+       document.getElementById("display").value=""
+        }
+      </script>
+	</body>
+</html>
